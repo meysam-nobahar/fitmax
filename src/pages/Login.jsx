@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IconLock, IconUser, IconLogin2 } from '@tabler/icons-react';
+import { IconLock, IconUser, IconLogin2, IconEye, IconEyeOff } from '@tabler/icons-react';
 import { useAuth } from '../auth.jsx';
 import { Spinner } from '../components/ui.jsx';
 
@@ -7,6 +7,7 @@ export default function Login() {
   const { login } = useAuth();
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -46,15 +47,27 @@ export default function Login() {
 
         <div className="field">
           <label className="label">رمز عبور</label>
-          <div className="input-icon">
+          <div className="input-icon has-action">
             <IconLock size={18} />
             <input
               className="input"
-              type="password"
+              type={showPassword ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="current-password"
             />
+            <button
+              type="button"
+              className="pw-toggle"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
+              aria-pressed={showPassword}
+              title={showPassword ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
+              tabIndex={0}
+            >
+              {showPassword ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+            </button>
           </div>
         </div>
 
