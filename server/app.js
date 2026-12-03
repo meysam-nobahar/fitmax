@@ -1,7 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
-import { initDb } from './db.js';
+import { initDb, getDb } from './db.js';
 import { seedAll } from './seed.js';
 import { config, ROOT } from './config.js';
 import { errorHandler, notFoundHandler } from './lib/http.js';
@@ -34,6 +34,29 @@ export function createApp({ serveStatic = false, startScheduling = true } = {}) 
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '8mb' }));
+
+  // Public diagnostic endpoint: which storage backend this instance is using.
+  // It never exposes a connection string or any user data.
+  app.get('/api/health', (req, res) => {
+    res.set('cache-control', 'no-store');
+    const out = {
+      ok: true,
+      db: config.usesPostgres ? 'postgres' : 'sqlite',
+      env: {
+        DATABASE_URL: Boolean(process.env.DATABASE_URL),
+        POSTGRES_URL: Boolean(process.env.POSTGRES_URL),
+      },
+    };
+    if (config.usesPostgres) {
+      try {
+        out.dbOk = Boolean(getDb().prepare('SELECT 1 AS ok').get());
+      } catch (e) {
+        out.dbOk = false;
+        out.dbError = String(e.message).slice(0, 160);
+      }
+    }
+    res.json(out);
+  });
 
   app.use('/api/auth', authRoutes);
   app.use('/api/people', peopleRoutes);
