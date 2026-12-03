@@ -1,0 +1,35 @@
+{
+  "name": "fitmax-hub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FITMAX HUB — Persian RTL CRM / people management / birthday reminder platform",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "server": "node server/index.js",
+    "migrate": "node server/cli.js migrate",
+    "seed": "node server/cli.js seed",
+    "admin:create": "node server/cli.js admin:create",
+    "reminders:run": "node server/cli.js reminders:run",
+    "test": "node --test tests/calendar.test.mjs tests/smoke.test.mjs"
+  },
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "@tabler/icons-react": "^3.55.0",
+    "exceljs": "^4.4.0",
+    "express": "^4.22.3",
+    "jalaali-js": "^1.2.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.4",
+    "playwright-core": "^1.65.2",
+    "vite": "^6.4.2"
+  }
+}

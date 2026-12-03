@@ -1,0 +1,308 @@
+{
+  "report": [
+    {
+      "vp": "iphone-se",
+      "route": "dashboard",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "people",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "categories",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "calendar",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "notifications",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "reports",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "settings",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "activity",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-se",
+      "route": "person-profile",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "dashboard",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "people",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "categories",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "calendar",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "notifications",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "reports",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "settings",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "activity",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "android",
+      "route": "person-profile",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "dashboard",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "people",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "categories",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "calendar",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "notifications",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "reports",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "settings",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "activity",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "iphone-12",
+      "route": "person-profile",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "dashboard",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "people",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "categories",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "calendar",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "notifications",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "reports",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "settings",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "activity",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "pixel-xl",
+      "route": "person-profile",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "dashboard",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "people",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "categories",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "calendar",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "notifications",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "reports",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "settings",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "activity",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "tablet",
+      "route": "person-profile",
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "vp": "interaction",
+      "route": "sidebar-drawer",
+      "sidebar": {
+        "left": 96,
+        "width": 264,
+        "visible": true
+      }
+    },
+    {
+      "vp": "interaction",
+      "route": "quickadd-modal",
+      "modal": {
+        "left": 16,
+        "right": 344,
+        "vw": 360,
+        "fits": true,
+        "innerOverflow": 0
+      }
+    },
+    {
+      "vp": "interaction",
+      "route": "story-dialog",
+      "story": {
+        "left": 16,
+        "right": 344,
+        "vw": 360,
+        "fits": true
+      }
+    }
+  ],
+  "errors": [
+    "HTTP 401: http://localhost:4000/api/auth/me",
+    "console: Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+}
