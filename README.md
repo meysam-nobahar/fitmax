@@ -89,8 +89,9 @@ node server/cli.js reminders:run                # one reminder generation + deli
 
 ## Features
 
-- **Authentication** — single super admin, scrypt password hashing, HttpOnly
-  `SameSite=Strict` session cookie (12 h), login rate limiting, password change.
+- **Authentication** — single super admin, scrypt password hashing, signed
+  stateless HttpOnly `SameSite=Strict` session cookie (12 h), login rate
+  limiting, password change.
 - **People management** — quick add, full Jalali birth date, search (name/phone),
   filter (category/gender/status/birth month), sort, bulk operations,
   archive/restore (soft delete), duplicate detection by mobile number.

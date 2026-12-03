@@ -1,7 +1,8 @@
 import { Router } from 'express';
 import { getDb, nowIso } from '../db.js';
-import { hashPassword, verifyPassword, randomToken, sha256hex } from '../lib/crypto.js';
+import { hashPassword, verifyPassword } from '../lib/crypto.js';
 import { setSessionCookie, clearSessionCookie } from '../lib/cookies.js';
+import { createSessionToken } from '../lib/session.js';
 import { config } from '../config.js';
 import { requireAuth } from '../middleware/auth.js';
 import { rateLimit } from '../middleware/rateLimit.js';
@@ -19,17 +20,13 @@ router.post('/login', rateLimit({ windowMs: 60_000, max: 10, keyFn: (req) => 'lo
     logActivity(null, 'auth.login_failed', 'user', null, { username: name }, req.ip);
     throw new ApiError(401, 'نام کاربری یا رمز عبور نادرست است');
   }
-  const token = randomToken(32);
-  const expiresAt = new Date(Date.now() + config.sessionTtlMs).toISOString();
-  getDb().prepare('INSERT INTO sessions (token_hash, user_id, created_at, expires_at, ip, user_agent) VALUES (?,?,?,?,?,?)')
-    .run(sha256hex(token), user.id, nowIso(), expiresAt, req.ip, req.headers['user-agent'] || null);
+  const token = createSessionToken(user);
   setSessionCookie(res, token);
   logActivity(user.id, 'auth.login', 'user', user.id, null, req.ip);
   ok(res, { user: { id: user.id, username: user.username } });
 }));
 
 router.post('/logout', requireAuth, asyncHandler(async (req, res) => {
-  getDb().prepare('DELETE FROM sessions WHERE id = ?').run(req.user.sessionId);
   clearSessionCookie(res);
   logActivity(req.user.id, 'auth.logout', 'user', req.user.id, null, req.ip);
   ok(res, { loggedOut: true });
@@ -49,7 +46,6 @@ router.post('/change-password', requireAuth, asyncHandler(async (req, res) => {
   }
   getDb().prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?')
     .run(hashPassword(newPassword, config.appSecret), nowIso(), req.user.id);
-  getDb().prepare('DELETE FROM sessions WHERE user_id = ? AND id != ?').run(req.user.id, req.user.sessionId);
   logActivity(req.user.id, 'auth.change_password', 'user', req.user.id, null, req.ip);
   ok(res, { changed: true });
 }));

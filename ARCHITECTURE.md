@@ -92,8 +92,9 @@ are stored in UTC ISO-8601 and converted at the boundary.
 ## 7. Security
 
 - Passwords: `scrypt` (32-byte salt, 64-byte key), constant-time compare.
-- Sessions: random 256-bit token, only its SHA-256 stored, HttpOnly +
-  `SameSite=Strict` cookie (12 h, `Secure` in production).
+- Sessions: HMAC-SHA256 signed cookie (12 h, HttpOnly + `SameSite=Strict`,
+  `Secure` in production). It is stateless — verified without a session table —
+  so it keeps working on serverless hosts with per-instance storage.
 - Login rate limiting (10/min per IP); general API rate limiting (120/min).
 - SQLite prepared statements for all queries (no string-built SQL except
   white-listed sort column).
