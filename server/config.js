@@ -25,6 +25,11 @@ const dbFile = process.env.DB_FILE ? path.resolve(process.env.DB_FILE) : path.jo
 const uploadsDir = path.join(dataDir, 'uploads');
 const fontCacheDir = path.join(dataDir, 'fonts');
 
+// When a PostgreSQL connection string is configured the app stores everything
+// there instead of the local SQLite file (required on hosts without a disk,
+// e.g. Vercel). `POSTGRES_URL` is accepted too because some dashboards use it.
+const databaseUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL || '').trim();
+
 // Point fontconfig (used by libvips/sharp for text rendering) at the bundled
 // Vazirmatn fonts plus the system font directories. The generated fonts.conf
 // goes in the writable data directory, never into the (read-only) project.
@@ -52,6 +57,8 @@ export const config = {
   adminPassword: process.env.ADMIN_PASSWORD || 'change-me',
   dataDir,
   dbFile,
+  databaseUrl,
+  usesPostgres: Boolean(databaseUrl),
   uploadsDir,
   birthdayNotifyTime: process.env.BIRTHDAY_NOTIFY_TIME || '09:00',
   timezone: 'Asia/Tehran',

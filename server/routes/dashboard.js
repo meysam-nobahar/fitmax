@@ -37,7 +37,7 @@ export function dashboardData() {
     `SELECT c.id, c.name, c.color, COUNT(p.id) AS count
      FROM categories c LEFT JOIN people p ON p.category_id = c.id AND p.deleted_at IS NULL
      WHERE c.deleted_at IS NULL
-     GROUP BY c.id ORDER BY count DESC, c.id ASC`
+     GROUP BY c.id ORDER BY COUNT(p.id) DESC, c.id ASC`
   ).all();
   const byName = {};
   for (const r of catRows) byName[r.name] = r.count;

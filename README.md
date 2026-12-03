@@ -14,7 +14,7 @@ birthday reminders (in-app + Telegram), reports and a premium dark dashboard.
 | ---------- | ------------------------------------------------------------------- |
 | Runtime    | Node.js 24                                                          |
 | Backend    | Express 4 (modular monolith)                                        |
-| Database   | SQLite via the built-in `node:sqlite` (`DatabaseSync`)               |
+| Database   | SQLite (`node:sqlite`) locally, PostgreSQL in production             |
 | Frontend   | React 19 + Vite 6 (SPA)                                             |
 | Calendar   | `jalaali-js` (tested Jalali ↔ Gregorian)                            |
 | Icons      | `@tabler/icons-react`                                                |
@@ -51,28 +51,40 @@ npm start         # Express serves dist/client + the API (default port 4000)
 
 `npm start` runs `node server/index.js` on `PORT` (default `4000`).
 
-### Deploy on Vercel (preview)
+### Deploy on Vercel (with PostgreSQL)
 
 The repo ships a Vercel entry point (`api/index.js`) and `vercel.json`, so the
 SPA is served from `dist/client` and every `/api/*` and `/uploads/*` request is
 routed to the Express function.
 
+Vercel Functions have no persistent disk, so on Vercel the app does **not** use
+SQLite — it stores everything in PostgreSQL when `DATABASE_URL` is set. With that
+variable the same code runs unchanged: `server/db.js` picks the PostgreSQL
+backend automatically, and all data (people, categories, reminders, settings,
+activity logs) survives cold starts and is shared by every instance.
+
 1. Import the repository at [vercel.com/new](https://vercel.com/new). The build
    command and output directory come from `vercel.json`.
 2. In **Settings → Environment Variables** add `APP_SECRET`,
-   `ADMIN_USERNAME` and `ADMIN_PASSWORD` (and optionally
-   `BIRTHDAY_NOTIFY_TIME`). The first boot refuses to create the admin without
-   `APP_SECRET` and `ADMIN_PASSWORD` in production.
-3. Deploy.
+   `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `BIRTHDAY_NOTIFY_TIME` and
+   `DATABASE_URL` (the `postgresql://…` connection string of your database).
+   The first boot refuses to create the admin without `APP_SECRET` and
+   `ADMIN_PASSWORD` in production.
+3. Deploy. Migrations run automatically on the first request.
 
-> **Storage limit:** Vercel Functions have no persistent disk. On Vercel the
-> SQLite file and uploads live in `/tmp/fitmax-data`, so data and sessions are
-> lost on cold starts and each function instance has its own copy. Vercel is
-> therefore a **preview/demo** target; for real data deploy the same code to a
-> host with a persistent disk (VPS, Render, Railway, Fly.io) or move the data
-> layer to a hosted database. The in-process reminder scheduler is also
-> disabled in the serverless entry — run `npm run reminders:run` from cron on a
-> long-lived host.
+> **Note:** the PostgreSQL host must be reachable from the public internet
+> (Vercel cannot reach a database that only listens on a private network).
+> Add `?sslmode=disable` to the connection string when the server does not
+> terminate TLS, or `?sslmode=require` when it does.
+>
+> Profile images and generated story cards are still written to `/tmp` on
+> Vercel (they are per-instance and disappear); the database records themselves
+> are permanent. The in-process reminder scheduler is disabled in the
+> serverless entry — run `npm run reminders:run` from an external cron, or open
+> the reminders screen, to generate/deliver reminders.
+
+Without `DATABASE_URL` (local development, tests, any host with a real disk) the
+app keeps using the single-file SQLite database at `server/data/fitmax.db`.
 
 ---
 
@@ -159,12 +171,18 @@ unique, the in-process scheduler and cron can both be active without double-send
 
 ## Backup
 
-SQLite stores everything in one file. Back it up while the server is running
+With SQLite everything lives in one file. Back it up while the server is running
 (WAL mode makes a consistent copy safe) or stop the server first:
 
 ```bash
 cp server/data/fitmax.db  server/data/fitmax.db.$(date +%F)
 cp -r server/data/uploads server/data/uploads.$(date +%F)
+```
+
+With PostgreSQL use the provider's snapshots, or dump the database:
+
+```bash
+pg_dump "$DATABASE_URL" --no-owner --format=custom -f fitmax-$(date +%F).dump
 ```
 
 Also keep `.env` (it holds `APP_SECRET`, which is required to decrypt the
@@ -193,8 +211,8 @@ ephemeral port, so they never touch your data.
 ## Known limitations
 
 - **Single super admin** by design (role-based access is prepared but not built).
-- **SQLite** is ideal for a single-instance deployment; for heavy multi-node
-  concurrency switch the data layer to MySQL/PostgreSQL (the schema is plain SQL).
+- **Storage:** SQLite (single file) for local/single-node use, PostgreSQL when
+  `DATABASE_URL` is set (required for Vercel and for multiple app instances).
 - **Rate limiting** is in-memory (per-process); put it behind a reverse proxy for
   multi-instance limits.
 - **Asia/Tehran offset is a fixed +03:30** (Iran abolished DST in 2022).

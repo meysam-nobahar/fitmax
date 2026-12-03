@@ -95,10 +95,18 @@ cp .env .env.bak
 
 `api/index.js` + `vercel.json` deploy the SPA as static output and the Express
 API as one function. Required environment variables: `APP_SECRET`,
-`ADMIN_USERNAME`, `ADMIN_PASSWORD`.
+`ADMIN_USERNAME`, `ADMIN_PASSWORD`, and `DATABASE_URL`.
 
-Vercel has no persistent filesystem: the app uses `/tmp/fitmax-data` and the
-data is per-instance and ephemeral. Treat Vercel as a preview, or replace
-SQLite with a hosted database before using it for real customer data. The
-reminder scheduler is off in the serverless entry; a long-lived host or an
-external cron running `node server/cli.js reminders:run` is required.
+Vercel has no persistent filesystem, so the app switches to PostgreSQL as soon
+as `DATABASE_URL` is set (`server/db.js` → `server/db/pgBackend.js`). Migrations
+run automatically on the first request, guarded by a PostgreSQL advisory lock so
+concurrent cold starts cannot race. Without `DATABASE_URL` the app falls back to
+the local SQLite file, which on Vercel only lives in `/tmp` and would be lost.
+
+The database must be reachable from the public internet; a `NodePort`/public
+endpoint is required because Vercel cannot join a private network.
+
+Uploads (profile images, generated story cards) still go to `/tmp` on Vercel and
+are therefore ephemeral. The reminder scheduler is off in the serverless entry;
+run `node server/cli.js reminders:run` from an external cron against the same
+`DATABASE_URL`.

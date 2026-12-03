@@ -64,7 +64,7 @@ router.get('/summary', (req, res) => {
   const category = db.prepare(
     `SELECT c.name, c.color, COUNT(p.id) AS count
      FROM categories c LEFT JOIN people p ON p.category_id = c.id AND p.deleted_at IS NULL
-     WHERE c.deleted_at IS NULL GROUP BY c.id ORDER BY count DESC`
+     WHERE c.deleted_at IS NULL GROUP BY c.id ORDER BY COUNT(p.id) DESC`
   ).all();
 
   const year = parseInt(req.query.year, 10) || todayJ.jy;

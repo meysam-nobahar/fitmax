@@ -6,6 +6,10 @@ import path from 'node:path';
 // Use an isolated temporary database before importing the app.
 process.env.NODE_ENV = 'test';
 process.env.DB_FILE = path.join(os.tmpdir(), `fitmax-smoke-${Date.now()}-${Math.random().toString(36).slice(2)}.db`);
+// The suite always exercises the SQLite backend, even when the developer has a
+// PostgreSQL connection string in .env.
+process.env.DATABASE_URL = '';
+process.env.POSTGRES_URL = '';
 
 const { createApp } = await import('../server/app.js');
 const { config } = await import('../server/config.js');
