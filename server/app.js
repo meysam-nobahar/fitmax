@@ -6,6 +6,7 @@ import { seedAll } from './seed.js';
 import { config, ROOT } from './config.js';
 import { errorHandler, notFoundHandler } from './lib/http.js';
 import { startScheduler } from './scheduler.js';
+import { rendererStatus } from './services/storyCardService.js';
 
 import authRoutes from './routes/auth.js';
 import peopleRoutes from './routes/people.js';
@@ -53,6 +54,14 @@ export function createApp({ serveStatic = false, startScheduling = true } = {}) 
       } catch (e) {
         out.dbOk = false;
         out.dbError = String(e.message).slice(0, 160);
+      }
+    }
+    // `?renderer=1` also proves the native canvas + bundled font work on this host.
+    if (req.query.renderer) {
+      try {
+        out.renderer = rendererStatus();
+      } catch (e) {
+        out.renderer = { ok: false, error: String(e.message).slice(0, 160) };
       }
     }
     res.json(out);
