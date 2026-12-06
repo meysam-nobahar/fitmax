@@ -1,4 +1,34 @@
-import { IconX, IconAlertTriangle } from '@tabler/icons-react';
+import { useEffect, useState } from 'react';
+import { IconX, IconAlertTriangle, IconEye, IconEyeOff } from '@tabler/icons-react';
+
+export function PasswordInput({ value, onChange, placeholder, dir = 'rtl', autoComplete = 'off', ariaLabel }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="pw-field">
+      <input
+        className="input"
+        type={show ? 'text' : 'password'}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        dir={dir}
+        autoComplete={autoComplete}
+        aria-label={ariaLabel}
+      />
+      <button
+        type="button"
+        className="pw-toggle"
+        onMouseDown={(e) => e.preventDefault()}
+        onClick={() => setShow((v) => !v)}
+        aria-label={show ? 'پنهان کردن رمز' : 'نمایش رمز'}
+        aria-pressed={show}
+        title={show ? 'پنهان کردن رمز' : 'نمایش رمز'}
+      >
+        {show ? <IconEyeOff size={18} /> : <IconEye size={18} />}
+      </button>
+    </div>
+  );
+}
 
 export function Spinner({ size }) {
   return <div className="spinner" style={size ? { width: size, height: size } : undefined} />;
@@ -24,6 +54,18 @@ export function Badge({ color = 'gray', children }) {
 }
 
 export function Modal({ open, onClose, title, children, footer, wide }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (event) => { if (event.key === 'Escape') onClose?.(); };
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previous;
+    };
+  }, [open, onClose]);
+
   if (!open) return null;
   return (
     <div

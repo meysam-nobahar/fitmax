@@ -21,6 +21,7 @@ import settingsRoutes from './routes/settings.js';
 import activityRoutes from './routes/activity.js';
 import reportsRoutes from './routes/reports.js';
 import storycardsRoutes from './routes/storycards.js';
+import crmRoutes from './routes/crm.js';
 
 let initialized = false;
 let schedulerStarted = false;
@@ -80,6 +81,7 @@ export function createApp({ serveStatic = false, startScheduling = true } = {}) 
   app.use('/api/activity', activityRoutes);
   app.use('/api/reports', reportsRoutes);
   app.use('/api/storycards', storycardsRoutes);
+  app.use('/api/crm', crmRoutes);
 
   app.use('/uploads', express.static(config.uploadsDir, { fallthrough: false }));
 

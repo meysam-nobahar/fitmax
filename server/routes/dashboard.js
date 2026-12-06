@@ -65,6 +65,7 @@ export function dashboardData() {
       id: p.id,
       full_name: p.full_name,
       gender: p.gender,
+      phone: p.phone,
       category_name: p.category_name,
       age_next: up.jy - p.birth_year_jalali,
       birthday_jalali: formatJalali(up.jy, up.jm, up.jd),

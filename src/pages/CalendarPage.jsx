@@ -32,6 +32,7 @@ export default function CalendarPage() {
   if (!data) return <LoadingCenter />;
 
   const totalBirthdays = data.days.reduce((s, d) => s + d.birthdays.length, 0);
+  const monthBirthdays = data.days.flatMap((d) => d.birthdays.map((b) => ({ ...b, day: d.day })));
 
   return (
     <div>
@@ -44,7 +45,8 @@ export default function CalendarPage() {
         <button className="btn btn-ghost btn-sm" onClick={() => shift(-1, 0)} title="ماه بعد"><IconChevronLeft size={17} /></button>
         <button className="btn btn-ghost btn-sm" onClick={() => shift(0, 1)} title="سال بعد"><IconChevronsLeft size={17} /></button>
         <div className="spacer" />
-        <span className="muted text-sm">{faNum(totalBirthdays)} تولد در این ماه</span>
+        <span className="muted text-sm cal-month-total">{faNum(totalBirthdays)} تولد در این ماه</span>
+        <button className="btn btn-outline btn-sm" onClick={() => setView({ year: today.jy, month: today.jm })}>امروز</button>
         <button className="btn btn-primary" onClick={() => setAddOpen(true)}><IconPlus size={17} /> مناسبت جدید</button>
       </div>
 
@@ -66,13 +68,38 @@ export default function CalendarPage() {
                   <div key={i} className={`cal-ev ${o.is_holiday ? 'holiday-ev' : 'occasion-ev'}`}>{o.title}</div>
                 ))}
                 {d.birthdays.length > 0 && (
-                  <div className="cal-ev birthday-ev">🎂 {faNum(d.birthdays.length)} تولد</div>
+                  <div className="cal-ev birthday-ev"><IconCake size={12} aria-hidden="true" /> {faNum(d.birthdays.length)} تولد</div>
                 )}
               </div>
             </div>
           );
         })}
       </div>
+
+      {monthBirthdays.length > 0 && (
+        <div className="card cal-birthdays-card">
+          <div className="card-head">
+            <div>
+              <div className="card-title"><IconCake size={17} /> تولدهای این ماه</div>
+              <div className="card-sub">برای تبریک زدن روی نام فرد بزنید</div>
+            </div>
+            <Badge color="red">{faNum(monthBirthdays.length)} نفر</Badge>
+          </div>
+          {monthBirthdays.map((b) => (
+            <div key={b.id} className="list-row clickable" onClick={() => navigate(`/people/${b.id}`)}>
+              <div className="avatar-sm" style={{ background: 'var(--primary-soft)', color: '#ff8a97' }}>
+                <IconCake size={16} />
+              </div>
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 600 }}>{b.full_name}</div>
+                <div className="dim text-sm">{b.category_name || 'بدون دسته'}</div>
+              </div>
+              <Badge color={b.day === today.jd ? 'green' : 'gray'}>{faNum(b.day)} {data.monthName}</Badge>
+              <IconChevronLeft size={16} className="row-chevron" />
+            </div>
+          ))}
+        </div>
+      )}
 
       <Modal open={!!selectedDay} onClose={() => setSelectedDay(null)} title={selectedDay ? `${data.monthName} ${faNum(selectedDay.day)} ${faNum(data.year)}` : ''}>
         {selectedDay && (

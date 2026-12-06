@@ -8,3 +8,5 @@ server/data/
 fonts/fonts.conf
 *.log
 .DS_Store
+scripts/shots/
+scripts/mobile-app-audit.json

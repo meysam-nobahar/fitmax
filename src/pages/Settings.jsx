@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { IconSend, IconPlugConnected, IconKey, IconBell, IconBrandTelegram } from '@tabler/icons-react';
 import { api } from '../api.js';
 import { useToast } from '../components/Toast.jsx';
-import { LoadingCenter, Badge, Spinner } from '../components/ui.jsx';
+import { LoadingCenter, Badge, Spinner, PasswordInput } from '../components/ui.jsx';
 import { faNum, fmtDateTime } from '../lib/format.js';
 
 function Toggle({ checked, onChange, label, desc }) {
@@ -95,9 +95,9 @@ export default function Settings() {
 
         <div className="card">
           <div className="card-head"><div className="card-title"><IconKey size={17} style={{ verticalAlign: -3 }} /> تغییر رمز عبور</div></div>
-          <div className="field"><label className="label">رمز فعلی</label><input className="input" type="password" value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} /></div>
-          <div className="field"><label className="label">رمز جدید</label><input className="input" type="password" value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} /></div>
-          <div className="field"><label className="label">تکرار رمز جدید</label><input className="input" type="password" value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} /></div>
+          <div className="field"><label className="label">رمز فعلی</label><PasswordInput value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} autoComplete="current-password" ariaLabel="رمز فعلی" /></div>
+          <div className="field"><label className="label">رمز جدید</label><PasswordInput value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} autoComplete="new-password" ariaLabel="رمز جدید" /></div>
+          <div className="field"><label className="label">تکرار رمز جدید</label><PasswordInput value={pw.confirm} onChange={(e) => setPw({ ...pw, confirm: e.target.value })} autoComplete="new-password" ariaLabel="تکرار رمز جدید" /></div>
           <button className="btn btn-primary" onClick={changePw} disabled={pwBusy}>{pwBusy && <Spinner />} تغییر رمز</button>
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function Settings() {
           <Toggle checked={tgForm.enabled} onChange={(v) => setTgForm({ ...tgForm, enabled: v })} label="فعال بودن تلگرام" />
           <div className="field">
             <label className="label">توکن ربات {tg.tokenMasked && <span className="dim">(فعلی: {tg.tokenMasked})</span>}</label>
-            <input className="input" type="password" dir="ltr" placeholder={tg.hasToken ? 'برای تغییر، توکن جدید وارد کنید' : 'Bot token'} value={tgForm.bot_token} onChange={(e) => setTgForm({ ...tgForm, bot_token: e.target.value })} />
+            <PasswordInput dir="ltr" placeholder={tg.hasToken ? 'برای تغییر، توکن جدید وارد کنید' : 'Bot token'} value={tgForm.bot_token} onChange={(e) => setTgForm({ ...tgForm, bot_token: e.target.value })} ariaLabel="توکن ربات تلگرام" />
           </div>
           <div className="field">
             <label className="label">شناسه چت (Chat ID)</label>

@@ -154,4 +154,45 @@ CREATE TABLE story_cards (
 CREATE INDEX idx_story_cards_person ON story_cards(person_id, created_at);
 `,
   },
+  {
+    name: '003_relationship_workspace',
+    sql: `
+CREATE TABLE person_relationships (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  person_id INTEGER NOT NULL UNIQUE REFERENCES people(id) ON DELETE CASCADE,
+  owner_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  stage TEXT NOT NULL DEFAULT 'member' CHECK (stage IN ('lead','member','client','partner','athlete')),
+  priority TEXT NOT NULL DEFAULT 'normal' CHECK (priority IN ('low','normal','high')),
+  next_followup_at TEXT,
+  last_contact_at TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX idx_relationships_followup ON person_relationships(next_followup_at);
+
+CREATE TABLE person_interactions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  person_id INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  type TEXT NOT NULL CHECK (type IN ('note','call','meeting','message')),
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX idx_interactions_person ON person_interactions(person_id, created_at DESC);
+
+CREATE TABLE followups (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  person_id INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
+  owner_user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  due_at TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open','done')),
+  completed_at TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE INDEX idx_followups_open_due ON followups(status, due_at);
+CREATE INDEX idx_followups_person ON followups(person_id, due_at);
+`,
+  },
 ];
